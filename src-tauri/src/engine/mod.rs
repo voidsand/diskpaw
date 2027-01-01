@@ -1311,6 +1311,52 @@ mod tests {
     }
 
     #[test]
+    fn short_folder_alias_uses_long_paths_for_search_and_actions() {
+        use recycle::{Reply, Request};
+
+        let parent = TempDir::new("short-parent");
+        let short = short_path(parent.path());
+        if short.file_name() == parent.path().file_name() {
+            eprintln!("Skipping short path regression: this volume did not provide an 8.3 alias");
+            return;
+        }
+        // Simulate a short TEMP without changing the environment of concurrent tests.
+        let root = TempDir::new_in(&short, "nested");
+        assert_eq!(root.path().parent(), Some(parent.path()));
+        let file = root.path().join("needle.txt");
+        std::fs::write(&file, b"temporary").unwrap();
+        let engine = Arc::new(Engine::default());
+        engine
+            .add_folder(short.join(root.path().file_name().unwrap()))
+            .unwrap();
+        wait(&engine);
+
+        let hit = &find(&engine, "needle").hits[0];
+        let displayed = format!(r"{}\{}", hit.parent_path, hit.name);
+        assert_eq!(displayed, file.to_str().unwrap());
+        let item = EntryRef {
+            vol_id: hit.vol_id,
+            generation: hit.generation,
+            entry_id: hit.entry_id,
+        };
+        let key = shell::menu_identity(&file).unwrap();
+        assert_eq!(
+            engine.action_path(item, &displayed, Some(&key)).unwrap(),
+            file
+        );
+
+        // Pin the indexed file for preview, then cancel without submitting a Shell operation.
+        let request = Request::Prepare {
+            path: displayed,
+            menu_identity: Some(key),
+        };
+        let Reply::Preview { ticket, .. } = engine.recycle(item, request).unwrap() else {
+            panic!("expected preview");
+        };
+        engine.recycle(item, Request::Cancel { ticket }).unwrap();
+    }
+
+    #[test]
     fn same_directory_by_another_name_is_already_included() {
         let t = TempDir::new("engine-alias");
         let real = t.path().join("a long directory name");

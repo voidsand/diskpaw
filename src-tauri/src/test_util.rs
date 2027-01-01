@@ -6,10 +6,15 @@ pub struct TempDir(PathBuf);
 
 impl TempDir {
     pub fn new(name: &str) -> Self {
-        let dir = std::env::temp_dir().join(format!("diskpaw-test-{name}-{}", std::process::id()));
+        Self::new_in(&std::env::temp_dir(), name)
+    }
+
+    pub fn new_in(base: &Path, name: &str) -> Self {
+        let dir = base.join(format!("diskpaw-test-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
-        Self(dir)
+        // TEMP may contain 8.3 aliases. Use the same long path as the index and file handles.
+        Self(crate::platform::fs_win32::final_path(&dir).expect("resolve test directory"))
     }
 
     pub fn path(&self) -> &Path {
