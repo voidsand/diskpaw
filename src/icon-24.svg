@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<defs>
+  <linearGradient id="paw" x2=".35" y2="1">
+    <stop stop-color="#B58AFF"/><stop offset="1" stop-color="#8B5AE6"/>
+  </linearGradient>
+  <linearGradient id="gold" x2=".2" y2="1">
+    <stop stop-color="#FFF3AC"/><stop offset="1" stop-color="#FFBC38"/>
+  </linearGradient>
+  <linearGradient id="rim" x2=".15" y2="1">
+    <stop stop-color="#9A6AF5"/><stop offset="1" stop-color="#8055D9"/>
+  </linearGradient>
+</defs>
+<g fill="url(#paw)">
+  <path d="M38 6C49 4 55 19 55 30C55 39 52 44 44 44C33 44 27 34 27 22C27 14 31 8 38 6Z"/>
+  <path d="M82 6C71 4 65 19 65 30C65 39 68 44 76 44C87 44 93 34 93 22C93 14 89 8 82 6Z"/>
+  <path d="M9 33C18 28 29 42 29 53C29 61 25 66 18 64C5 61 -1 39 9 33Z"/>
+  <path d="M111 33C102 28 91 42 91 53C91 61 95 66 102 64C115 61 121 39 111 33Z"/>
+</g>
+<path fill="url(#rim)" d="M60 50C77 50 80 60 95 72Q105 80 105 90Q105 109 85 109H35Q15 109 15 90Q15 80 25 72C40 60 43 50 60 50Z"/>
+<path fill="url(#gold)" transform="scale(5)" d="M6 20V15L8 13H11L13 15H17Q18 14 18 15V20Z"/>
+<path fill="url(#paw)" d="M15 92Q60 108 105 92C105 106 96 115 84 114C75 114 70 110 60 110C50 110 45 114 36 114C24 115 15 106 15 92Z"/>
+</svg>

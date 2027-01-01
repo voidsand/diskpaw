@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.bin binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.bmp binary
+*.webp binary
+*.avif binary
+*.svg binary
+*.ico binary
+# Preserve upstream wording and significant bytes, including trailing spaces.
+third-party/**/*.txt whitespace=-trailing-space

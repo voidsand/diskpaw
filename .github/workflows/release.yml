@@ -1,0 +1,77 @@
+name: Draft portable release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag matching the project version (vX.Y.Z)
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: windows-2022
+    timeout-minutes: 45
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - id: version
+        env:
+          REQUESTED_TAG: ${{ inputs.tag }}
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $tag = "v$version"
+          if ($version -notmatch '^\d+\.\d+\.\d+$' -or $tag -cne $env:REQUESTED_TAG) { throw 'Tag mismatch.' }
+          if (!(Get-Content release-notes.md -First 1).StartsWith("# DiskPaw $tag ")) { throw 'Update release notes.' }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+      - run: rustup default stable
+      - run: cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check
+      - run: cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
+      - run: cargo test --locked --manifest-path src-tauri/Cargo.toml --no-fail-fast
+      - run: node --test tests/js/*.mjs
+      - run: node tools/check-locales.mjs
+      - name: Build release and package portable ZIP
+        run: ./tools/package.ps1
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: portable
+          path: |
+            dist/*.zip
+            dist/*.zip.sha256
+            release-notes.md
+          if-no-files-found: error
+          retention-days: 1
+
+  draft:
+    needs: build
+    runs-on: windows-2022
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: portable
+      - name: Check assets and create a draft for the tested revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          if ($env:TAG -cnotmatch '^v\d+\.\d+\.\d+$') { throw 'Invalid release tag.' }
+          $zip = "dist/DiskPaw-$env:TAG-windows-x64.zip"
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ((Get-Content "$zip.sha256" -Raw).Trim() -cne "$hash  $(Split-Path $zip -Leaf)") { throw 'Hash mismatch.' }
+          $repo = $env:GITHUB_REPOSITORY
+          $tags = gh api "repos/$repo/git/matching-refs/tags/$env:TAG" --jq '.[].ref'
+          if ($LASTEXITCODE -or $tags -ccontains "refs/tags/$env:TAG") { throw 'Cannot confirm an unused tag.' }
+          gh release create $env:TAG $zip "$zip.sha256" --repo $repo --draft --target $env:GITHUB_SHA --title "DiskPaw $env:TAG - File search and disk space analysis for Windows" --notes-file release-notes.md

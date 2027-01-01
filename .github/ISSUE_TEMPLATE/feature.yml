@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest a change to search or disk analysis.
+body:
+  - type: markdown
+    attributes:
+      value: Use sample names and paths. Remove personal details from screenshots and logs. Report security issues privately.
+  - type: textarea
+    attributes:
+      label: Task
+      description: What are you trying to learn from your files?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Current workflow
+      description: Describe what gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Suggested behavior
+      description: Give a sample query or interaction and the result you expect.
+    validations:
+      required: true

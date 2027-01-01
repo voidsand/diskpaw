@@ -1,0 +1,175 @@
+{
+  "cluster": 4096,
+  "dir": 4785074604585112,
+  "parent": 562949953466478,
+  "records": [
+    503961,
+    503964,
+    503967,
+    503972,
+    503975,
+    503977,
+    503981,
+    503983,
+    503985,
+    503988,
+    503989,
+    504075,
+    503997,
+    503998,
+    503999,
+    504001,
+    504002,
+    504003,
+    504004,
+    504005,
+    504034,
+    504068,
+    504074,
+    504076,
+    504079,
+    504081,
+    504089,
+    504090,
+    504091,
+    504092,
+    504093,
+    504097,
+    504108,
+    504109,
+    504111,
+    504110,
+    504112,
+    503979,
+    503960
+  ],
+  "files": [
+    {
+      "path": "plain.bin",
+      "is_dir": false,
+      "link": false,
+      "compressed": false,
+      "names": 1,
+      "logical": 10000,
+      "alloc": 12288
+    },
+    {
+      "path": "resident.txt",
+      "is_dir": false,
+      "link": false,
+      "compressed": false,
+      "names": 1,
+      "logical": 100,
+      "alloc": 0
+    },
+    {
+      "path": "sparse.bin",
+      "is_dir": false,
+      "link": false,
+      "compressed": true,
+      "names": 1,
+      "logical": 1052672,
+      "alloc": 65536
+    },
+    {
+      "path": "compressed.bin",
+      "is_dir": false,
+      "link": false,
+      "compressed": true,
+      "names": 1,
+      "logical": 262144,
+      "alloc": 16384
+    },
+    {
+      "path": "wof.bin",
+      "is_dir": false,
+      "link": false,
+      "compressed": true,
+      "names": 1,
+      "logical": 262144,
+      "alloc": 20480
+    },
+    {
+      "path": "ads.txt",
+      "is_dir": false,
+      "link": false,
+      "compressed": false,
+      "names": 1,
+      "logical": 5100,
+      "alloc": 8192
+    },
+    {
+      "path": "many-29-nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+      "is_dir": false,
+      "link": false,
+      "compressed": false,
+      "names": 30,
+      "logical": 20000,
+      "alloc": 20480
+    },
+    {
+      "path": "$dollar\\inside.txt",
+      "is_dir": false,
+      "link": false,
+      "compressed": false,
+      "names": 1,
+      "logical": 6000,
+      "alloc": 8192
+    },
+    {
+      "path": "$dollar",
+      "is_dir": true,
+      "link": false,
+      "compressed": false,
+      "names": 1,
+      "logical": 0,
+      "alloc": 0
+    },
+    {
+      "path": "junction",
+      "is_dir": true,
+      "link": true,
+      "compressed": false,
+      "names": 1,
+      "logical": 0,
+      "alloc": 0
+    },
+    {
+      "path": "link0.bin",
+      "is_dir": false,
+      "link": false,
+      "compressed": false,
+      "names": 3,
+      "logical": 10000,
+      "alloc": 12288
+    },
+    {
+      "path": "link1.bin",
+      "is_dir": false,
+      "link": false,
+      "compressed": false,
+      "names": 3,
+      "logical": 10000,
+      "alloc": 12288
+    },
+    {
+      "path": "link2.bin",
+      "is_dir": false,
+      "link": false,
+      "compressed": false,
+      "names": 3,
+      "logical": 10000,
+      "alloc": 12288
+    }
+  ],
+  "meta_records": [
+    0,
+    8,
+    11,
+    24,
+    25,
+    26,
+    27,
+    29
+  ]
+}

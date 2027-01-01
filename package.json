@@ -1,0 +1,11 @@
+{
+  "name": "diskpaw",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Search for files on Windows and rank folders by the total size of matching files.",
+  "license": "MIT",
+  "repository": "https://github.com/voidsand/diskpaw",
+  "type": "module",
+  "scripts": { "tauri": "tauri", "build": "node tools/build-release.mjs" },
+  "devDependencies": { "@tauri-apps/cli": "^2" }
+}

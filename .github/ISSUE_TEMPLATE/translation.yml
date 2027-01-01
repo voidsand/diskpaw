@@ -1,0 +1,24 @@
+name: Translation
+description: Report a wording problem or propose a language.
+body:
+  - type: markdown
+    attributes:
+      value: Use sample names and paths. Remove personal details from screenshots and logs. Report security issues privately.
+  - type: textarea
+    attributes:
+      label: Language and version
+      description: Give the language tag, DiskPaw version and view.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Current wording
+      description: Quote the string or describe the missing translation.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Proposed wording
+      description: Include the context, placeholders and relevant plural forms.
+    validations:
+      required: true

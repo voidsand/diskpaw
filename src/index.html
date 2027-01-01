@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DiskPaw</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="space.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <nav>
+    <h1><img src="icon-24.svg" width="24" height="24" alt="">DiskPaw</h1>
+    <button data-view="search"></button>
+    <button data-view="analyze"></button>
+    <button data-view="volumes"></button>
+    <span class="spacer"></span>
+    <button data-view="settings"></button>
+  </nav>
+  <main id="app">
+    <section id="settingsView" class="view" hidden>
+      <div class="preferences">
+        <h1 data-i18n="ui.settings"></h1>
+        <h2 data-i18n="ui.appearance"></h2>
+        <div class="pref">
+          <span data-icon="language"></span>
+          <label for="language" data-i18n="nav.language"></label>
+          <select id="language"></select>
+        </div>
+        <div class="pref">
+          <span data-icon="theme"></span>
+          <span id="themeLabel" data-i18n="ui.theme"></span>
+          <div id="theme" role="radiogroup" aria-labelledby="themeLabel">
+            <label><input type="radio" name="theme" value="auto"><span class="sample auto"><i></i></span><span data-i18n="nav.languageAuto"></span></label>
+            <label><input type="radio" name="theme" value="light"><span class="sample light"><i></i></span><span data-i18n="ui.light"></span></label>
+            <label><input type="radio" name="theme" value="dark"><span class="sample dark"><i></i></span><span data-i18n="ui.dark"></span></label>
+          </div>
+        </div>
+        <h2 data-i18n="ui.system"></h2>
+        <div class="pref">
+          <span data-icon="shield"></span>
+          <div><strong data-i18n="ui.permissions"></strong> <span id="mode" class="badge"></span><p data-i18n="ui.adminHelp"></p></div>
+          <button id="elevate" hidden data-i18n="nav.elevate"></button>
+        </div>
+        <div class="pref">
+          <span data-icon="pulse"></span>
+          <div><strong data-i18n="ui.diagnostics"></strong><p data-i18n="ui.diagHelp"></p></div>
+          <button id="diag" data-i18n="nav.diag"></button>
+        </div>
+      </div>
+    </section>
+    <section id="searchView" class="view">
+      <div class="searchbar">
+        <button id="returnTypes" hidden class="flat" data-icon="back" data-i18n-title="space.typesBack" data-i18n-aria="space.typesBack"></button>
+        <div class="query"><span data-icon="search"></span>
+          <input id="searchInput" type="search" data-i18n-aria="ui.hint" data-i18n-placeholder="ui.hint" data-i18n-title="search.placeholder" autocomplete="off" spellcheck="false">
+          <kbd data-i18n="ui.shortcut"></kbd>
+          <button id="clearQuery" class="flat" data-i18n-aria="ui.clear" data-i18n-title="ui.clear" data-icon="close"></button>
+        </div>
+        <button id="syntaxButton" class="flat" data-i18n-title="search.syntaxButton" data-i18n-aria="search.syntaxButton">
+          <span data-icon="help"></span><span data-i18n="search.syntaxButton"></span>
+        </button>
+      </div>
+      <div class="filters">
+        <div id="quick">
+          <label><span data-icon="drive"></span><select id="scope" data-i18n-aria="search.scope"></select></label>
+          <label><span data-icon="folder"></span><select id="kind" data-i18n-aria="search.syntax.typeGroup">
+            <option value="all" data-i18n="search.kindAll"></option>
+            <option value="file" data-i18n="search.kindFile"></option>
+            <option value="folder" data-i18n="search.kindFolder"></option>
+          </select></label>
+          <label><span data-icon="sort"></span><select id="sort" data-i18n-aria="search.sort">
+            <option value="relevance" data-i18n="search.sortRelevance"></option>
+            <option value="alloc" data-i18n="search.sortAlloc"></option>
+            <option value="logical" data-i18n="search.sortLogical"></option>
+            <option value="mtime" data-i18n="search.sortMtime"></option>
+            <option value="name" data-i18n="search.sortName"></option>
+          </select></label>
+        </div>
+        <button id="more" class="flat" aria-expanded="false" aria-controls="extras"><span data-icon="more"></span><span data-i18n="ui.more"></span></button>
+        <div id="extras" hidden>
+          <button id="excludeButton"></button>
+        </div>
+      </div>
+      <div class="status">
+        <div id="summary" role="status"></div>
+        <button id="retryPage" hidden data-i18n="space.retry"></button>
+        <button id="distributionButton" aria-expanded="false" aria-controls="distribution">
+          <span data-icon="bars"></span><span data-i18n="search.distributionButton"></span>
+        </button>
+      </div>
+      <div class="split">
+        <div id="table" tabindex="0" role="grid" data-i18n-aria="ui.title">
+          <div class="columns" role="row">
+            <span role="columnheader" data-i18n="ui.name"></span>
+            <span role="columnheader" data-i18n="ui.folder"></span>
+            <span role="columnheader" id="sizeHeading"></span>
+            <span role="columnheader" data-i18n="ui.modified"></span>
+          </div>
+          <div id="results" class="vscroll" tabindex="-1" role="rowgroup">
+            <div class="vspacer"><div class="vrows"></div></div>
+          </div>
+        </div>
+        <div class="empty"></div>
+        <aside id="distribution" data-i18n-aria="search.distributionTitle" hidden>
+          <div id="resize" role="separator" aria-orientation="vertical" tabindex="0" data-i18n-aria="analyze.dividerTitle"></div>
+          <div class="panelTitle">
+            <h2 data-i18n="search.distributionTitle"></h2>
+            <button id="closePanel" class="flat" data-icon="close" data-i18n-aria="ui.close"></button>
+          </div>
+          <div id="shares"></div>
+        </aside>
+      </div>
+      <output id="fullPath" hidden></output>
+    </section>
+
+    <section id="analyzeView" class="view" hidden>
+      <div class="pathbar">
+        <button id="back" class="flat" hidden data-i18n-title="ui.back" data-i18n-aria="ui.back"><span data-icon="back"></span><span data-i18n="ui.back"></span></button>
+        <label class="root"><span data-icon="drive"></span><select id="root" data-i18n-aria="analyze.location"></select><span data-icon="arrow"></span></label>
+        <button id="up" class="flat" data-icon="up" data-i18n-title="space.up" data-i18n-aria="space.up"></button>
+        <div id="crumbs" role="group" data-i18n-aria="space.location"></div>
+        <button id="refresh" class="flat" data-icon="refresh" data-i18n-title="analyze.refresh" data-i18n-aria="analyze.refresh"></button>
+      </div>
+      <div class="spaceTabs">
+        <div class="segmented" id="tabs">
+          <label><input type="radio" name="tab" value="dirs" checked><span data-i18n="analyze.tabDirs"></span></label>
+          <label><input type="radio" name="tab" value="types"><span data-i18n="analyze.tabTypes"></span></label>
+          <label><input type="radio" name="tab" value="largest"><span data-i18n="analyze.tabLargest"></span></label>
+        </div>
+        <span class="spacer"></span>
+        <div class="segmented" id="sizeMode">
+          <label><input type="radio" name="sizeMode" value="allocated" checked><span data-i18n="analyze.sizeAllocated"></span></label>
+          <label><input type="radio" name="sizeMode" value="logical"><span data-i18n="space.files"></span></label>
+        </div>
+        <button id="spaceMore" hidden class="flat" aria-expanded="false" data-i18n-title="ui.more" data-i18n-aria="ui.more" data-icon="dots"></button>
+        <div id="spaceExtras" hidden><strong data-i18n="space.sizeBasis"></strong></div>
+      </div>
+      <p id="whole" hidden><span data-icon="meta"></span><span data-i18n="space.entire"></span></p>
+      <div class="spaceInfo">
+        <div id="spaceSummary" role="status"></div>
+        <div id="dirTools">
+          <label><span data-icon="sort"></span>
+            <select id="dirSort" data-i18n-aria="analyze.sortLabel" data-i18n-title="analyze.sortLabel">
+              <option value="size" data-i18n="analyze.sortSize"></option>
+              <option value="name" data-i18n="analyze.sortName"></option>
+              <option value="mtime" data-i18n="analyze.sortMtime"></option>
+              <option value="files" data-i18n="analyze.sortFiles"></option>
+            </select>
+          </label>
+          <button id="mapToggle" data-i18n-aria="space.toggle"></button>
+        </div>
+      </div>
+      <div id="analyzeBody">
+        <div id="listing" tabindex="-1"></div>
+        <div id="divider" tabindex="0" role="separator" aria-orientation="vertical" aria-valuemin="35" aria-valuemax="65" data-i18n-aria="analyze.dividerTitle" data-i18n-title="analyze.dividerTitle"></div>
+        <div id="mapPane">
+          <canvas id="mapBase" aria-hidden="true"></canvas>
+          <canvas id="mapOverlay" tabindex="0" data-i18n-aria="space.map"></canvas>
+          <div id="tooltip" hidden role="status"></div>
+        </div>
+      </div>
+      <output id="analysisPath" hidden></output>
+    </section>
+
+    <section id="volumesView" class="view" hidden>
+      <div class="indexHead">
+        <h1 data-i18n="nav.volumes"></h1>
+        <button id="pickFolder" class="primary"><span data-icon="folder"></span><span data-i18n="volumes.pickFolder"></span></button>
+      </div>
+      <p id="dropHint" class="note"></p>
+      <section id="indexPause" hidden aria-labelledby="pauseTitle">
+        <div class="pauseInfo">
+          <strong id="pauseTitle" data-i18n="volumes.paused"></strong>
+          <p id="pauseHelp" data-i18n="volumes.pauseHelp"></p>
+          <p id="resumeDrives" aria-live="polite"></p>
+          <details id="recoveryDetails" hidden>
+            <summary data-i18n="volumes.recoveryDetails"></summary>
+            <p id="recoveryFile"></p>
+          </details>
+        </div>
+        <button id="resumeIndex" class="primary" data-i18n="volumes.resume"></button>
+      </section>
+      <div id="volumes">
+        <h2 data-i18n="space.drives"></h2>
+        <ul id="drives"></ul>
+        <h2 data-i18n="space.folders"></h2>
+        <ul id="folders"></ul>
+        <p id="folderHint" class="note" data-i18n="space.noFolders"></p>
+        <p class="note" data-i18n="space.safe"></p>
+      </div>
+      <details class="storage"><summary data-i18n="space.data"></summary><footer id="dataDir"></footer></details>
+    </section>
+    <div id="recoveryNotice" hidden>
+      <span role="alert" data-i18n="volumes.paused"></span>
+      <button id="reviewRecovery" data-i18n="nav.volumes"></button>
+      <button id="dismissRecovery" class="flat" data-icon="close" data-i18n-aria="ui.close"></button>
+    </div>
+    <div id="syncNotice" hidden>
+      <span data-icon="meta"></span>
+      <span role="status" data-i18n="volumes.watch.needsResync"></span>
+      <button id="reviewIndex" data-i18n="space.review"></button>
+    </div>
+  </main>
+  <p id="toast" role="status" hidden></p>
+</body>
+</html>

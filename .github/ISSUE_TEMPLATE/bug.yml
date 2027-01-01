@@ -1,0 +1,24 @@
+name: Bug report
+description: Report unexpected behavior with reproducible steps.
+body:
+  - type: markdown
+    attributes:
+      value: Use sample names and paths. Remove personal details from screenshots and logs. Report security issues privately.
+  - type: textarea
+    attributes:
+      label: Environment
+      description: Include DiskPaw version, Windows build, filesystem, scan method and permission mode.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps
+      description: Give sample folder layouts, exact query and clicks. Use disposable data.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected and actual results
+      description: Describe the difference and any index warning.
+    validations:
+      required: true
